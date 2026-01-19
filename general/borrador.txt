@@ -1,0 +1,72 @@
+import { Injectable } from '@nestjs/common';
+import { User } from './users.entity';
+
+@Injectable()
+export class UsersRepository {
+  private users: User[] = [
+    {
+      id: '1',
+      email: 'juan@test.com',
+      name: 'Juan Perez',
+      password: '123456',
+      address: 'Calle 123',
+      phone: '3001234567',
+      country: 'Colombia',
+      city: 'Bogotá',
+      orders: [],
+    },
+    {
+      id: '2',
+      email: 'maria@test.com',
+      name: 'Maria Lopez',
+      password: 'abcdef',
+      address: 'Carrera 45',
+      phone: '3019876543',
+      country: 'Colombia',
+      city: 'Bogotá',
+      orders: [],
+    },
+  ];
+
+  findAll(): User[] {
+    return this.users;
+  }
+
+  findById(id: string): User | undefined {
+    return this.users.find(user => user.id === id);
+  }
+
+  create(user: User): User {
+    const newUser: User = {
+      ...user,
+      id: String(this.users.length + 1),
+      orders: [],
+    };
+
+    this.users.push(newUser);
+    return newUser;
+  }
+
+  update(id: string, data: Partial<User>): User | undefined {
+    const user = this.findById(id);
+    if (!user) return undefined;
+
+    Object.assign(user, data);
+    return user;
+  }
+
+  delete(id: string): boolean {
+    const index = this.users.findIndex(user => user.id === id);
+    if (index === -1) return false;
+
+    this.users.splice(index, 1);
+    return true;
+  }
+
+  count(): number {
+    return this.users.length;
+  }
+}
+
+"Este códfigo corresponde al repositorio de usuarios en memoria con un ID autoincremental 
+definido por lógica"
